@@ -2,24 +2,24 @@ const nodemailer = require("nodemailer");
 
 const donenv = require("dotenv");
 const path = require("path");
-const { EMAIL, PASSWORD } = process.env;
+
 
 donenv.config({ path: path.join(__dirname, "../.env") });
 
 const transporter = nodemailer.createTransport({
   service: "gmail",
   auth: {
-    user: EMAIL,
-    pass: PASSWORD, 
+    user: process.env.EMAIL,
+    pass: process.env.PASSWORD, 
   },
 });
 
 const sendEmail = (to, subject, text) => {
   const mailOptions = {
-    from: EMAIL,
-    to,
-    subject,
-    text,
+    from: process.env.EMAIL,
+    to: to,
+    subject : subject,
+    text : text,
   };
 
 
@@ -31,4 +31,5 @@ const sendEmail = (to, subject, text) => {
     }
   });
 };
+
   module.exports = { sendEmail };
